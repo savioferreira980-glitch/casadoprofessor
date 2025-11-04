@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro - Cloud Database</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Cadastro</h1>
+            <p class="subtitle">Dados salvos em nuvem</p>
+            <div id="connection-status" class="status-badge">
+                <span id="status-text">Verificando conexão...</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Formulário de Cadastro -->
+            <section class="card">
+                <h2>Cadastro de Usuário</h2>
+                <form id="cadastro-form">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Deixe sua mensagem..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span id="btn-text">Cadastrar</span>
+                        <span id="btn-loading" class="loading" style="display: none;">Cadastrando...</span>
+                    </button>
+                </form>
+
+                <div id="message" class="message" style="display: none;"></div>
+            </section>
+
+            <!-- Lista de Usuários -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Usuários Cadastrados</h2>
+                    <button class="btn btn-secondary" id="refresh-btn">Atualizar Lista</button>
+                </div>
+
+                <div id="usuarios-loading" class="loading-container">
+                    <p>Carregando usuários...</p>
+                </div>
+
+                <div id="usuarios-container" style="display: none;">
+                    <div id="usuarios-count" class="count-badge"></div>
+                    <div id="usuarios-list"></div>
+                </div>
+
+                <div id="usuarios-empty" style="display: none;" class="empty-state">
+                    <p>Nenhum usuário cadastrado ainda.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Sistema com banco de dados PostgreSQL na nuvem</p>
+            <p class="tech-stack">Node.js + Express + PostgreSQL</p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
